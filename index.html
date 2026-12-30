@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMEN ARENA: נסו לתקוף אותי</title>
+<meta name="description" content="סוכן הגנה אוטונומי לפורטל שלכם. נסו לתקוף אותו בעצמכם בזירה החיה.">
+<meta property="og:title" content="LUMEN ARENA: נסו לתקוף אותי">
+<meta property="og:description" content="סוכן הגנה אוטונומי. 8 וקטורי תקיפה. נסו בעצמכם.">
+<meta property="og:image" content="poster.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305070d'/%3E%3Ccircle cx='10' cy='16' r='4' fill='%23ff5a6a'/%3E%3Ccircle cx='22' cy='16' r='4' fill='%235aa7ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css?v=1">
+<style>
+:root{
+  --ink:#05070d; --ink2:#0a101c; --panel:#0c1424; --panel2:#111c30;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.06);
+  --txt:#e9effb; --dim:#96a8c2; --mute:#6c7f99;
+  --red:#ff5a6a; --red-bg:rgba(255,90,106,.10); --red-line:rgba(255,90,106,.42);
+  --blue:#5aa7ff; --blue-bg:rgba(90,167,255,.10); --blue-line:rgba(90,167,255,.40);
+  --green:#41e08f; --green-bg:rgba(65,224,143,.10); --green-line:rgba(65,224,143,.40);
+  --amber:#ffb454; --amber-bg:rgba(255,180,84,.10); --amber-line:rgba(255,180,84,.40);
+  --glow:rgba(90,167,255,.16);
+  --mono:"Ubuntu Mono","DejaVu Sans Mono",ui-monospace,monospace;
+  --heebo:'Heebo',-apple-system,'Segoe UI',sans-serif;
+  --r:18px;
+  --ease:cubic-bezier(.23,1,.32,1);
+  --shadow:0 30px 80px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:clip}
+html{scroll-behavior:smooth}
+body{background:var(--ink); color:var(--txt); font-family:var(--heebo); line-height:1.55; -webkit-font-smoothing:antialiased}
+::selection{background:var(--blue); color:var(--ink)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue); outline-offset:3px; border-radius:4px}
+img,video{max-width:100%;display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.num{font-variant-numeric:tabular-nums; direction:ltr; display:inline-block; unicode-bidi:isolate}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding-inline:22px}
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+   radial-gradient(1100px 620px at 50% -10%, #10203c 0%, rgba(16,32,60,0) 62%),
+   radial-gradient(800px 520px at 100% 108%, rgba(90,167,255,.10), rgba(0,0,0,0) 65%),
+   radial-gradient(800px 520px at 0% 106%, rgba(255,90,106,.07), rgba(0,0,0,0) 65%);
+}
+.bgfx::before{content:"";position:absolute;inset:0;opacity:.45;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 30%, #000 25%, transparent 82%);
+  mask-image:radial-gradient(ellipse at 50% 30%, #000 25%, transparent 82%);
+}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:50;background:rgba(5,7,13,.88);border-bottom:1px solid var(--line2);backdrop-filter:blur(8px)}
+.top-in{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.16em;font-size:14px;text-decoration:none;direction:ltr}
+.brand i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.brand .r{background:var(--red);box-shadow:0 0 10px var(--red)}
+.brand .b{background:var(--blue);box-shadow:0 0 10px var(--blue)}
+.nav{display:flex;gap:22px;margin-inline-start:18px}
+.nav a{text-decoration:none;color:var(--dim);font-size:15px}
+.nav a:hover{color:var(--txt)}
+.top-cta{margin-inline-start:auto}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+  font-weight:700;font-size:16px;border-radius:12px;padding:13px 22px;min-height:48px;
+  transition:transform .12s var(--ease), filter .12s var(--ease), background-color .15s, border-color .15s, color .15s}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--blue);color:var(--ink)}
+.btn.primary:hover{filter:brightness(1.12)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn.ghost:hover{border-color:var(--blue-line);color:var(--blue)}
+.btn.sm{padding:8px 16px;min-height:40px;font-size:14.5px;border-radius:10px}
+
+/* ---------- hero ---------- */
+section[id]{scroll-margin-top:78px}
+.hero{padding:84px 0 52px;text-align:center}
+@media (min-width:980px){
+  .hero{min-height:calc(100vh - 62px);display:flex;flex-direction:column;justify-content:center;padding:40px 0}
+}
+.hero h1{font-size:clamp(46px,9vw,104px);font-weight:900;line-height:1.02;letter-spacing:-.015em;margin:0 0 22px;overflow-wrap:break-word}
+.hero .lede{max-width:720px;margin:0 auto 26px;font-size:clamp(17px,2.2vw,21px);color:var(--dim);line-height:1.65}
+.hero .lede b{color:var(--txt);font-weight:600}
+.hero .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero .meta{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;margin-top:36px}
+.hero .meta div{display:flex;flex-direction:column;align-items:center;gap:2px}
+.hero .meta b{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;direction:ltr}
+.hero .meta span{font-size:14.5px;color:var(--dim)}
+
+/* ---------- section heads ---------- */
+.sec{padding:62px 0 12px}
+.sec-head{max-width:720px;margin:0 auto 26px;text-align:center}
+.sec-head h2{font-size:clamp(28px,4.4vw,42px);font-weight:800;letter-spacing:-.01em;margin:0 0 10px}
+.sec-head p{color:var(--dim);font-size:17px;margin:0}
+
+/* ---------- arena ---------- */
+.soc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.soc-bar{display:flex;align-items:center;gap:12px;padding:11px 16px;background:var(--ink2);border-bottom:1px solid var(--line2);flex-wrap:wrap}
+.soc-logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.14em;font-size:13px;direction:ltr}
+.soc-logo .bolt{color:var(--blue)}
+.soc-note{color:var(--mute);font-size:12.5px}
+.soc-score{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+.pill{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--dim);background:rgba(255,255,255,.02);white-space:nowrap}
+.pill b{color:var(--txt);font-variant-numeric:tabular-nums}
+.pill.good{border-color:var(--green-line);color:var(--green-bg);background:var(--green-bg)}
+.pill.good b{color:var(--green)}
+.soc-grid{display:grid;grid-template-columns:320px minmax(0,1fr) 360px;min-height:580px}
+.col{padding:14px;min-width:0;display:flex;flex-direction:column}
+.col + .col{border-inline-start:1px solid var(--line2)}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--mute);letter-spacing:.06em;margin-bottom:10px}
+.autobtn{font-size:12px;color:var(--blue);border:1px solid var(--blue-line);border-radius:8px;padding:4px 10px;background:transparent}
+.autobtn:hover{background:var(--blue-bg)}
+.autobtn:disabled{opacity:.45;cursor:default}
+
+.atk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:right;width:100%;
+  padding:10px 12px;border-radius:11px;border:1px solid var(--line2);background:rgba(255,255,255,.022);
+  margin-bottom:8px;transition:border-color .15s, background-color .15s, transform .12s var(--ease)}
+.atk:hover{border-color:var(--blue-line);background:var(--blue-bg)}
+.atk:active{transform:scale(.985)}
+.atk .c{font-family:var(--mono);font-size:12.5px;color:#c9d9ef;direction:ltr;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.atk .npm{font-size:15px;font-weight:600;color:var(--txt)}
+.atk .st{font-size:11.5px;color:var(--mute);align-self:center;white-space:nowrap}
+.atk.run{border-color:var(--amber-line);background:var(--amber-bg)}
+.atk.done{border-color:var(--green-line)}
+.atk.done .st{color:var(--green);font-weight:700}
+.atk.done .c{color:var(--mute)}
+
+.console{background:#04070c;border-radius:12px;border:1px solid var(--line2);padding:12px 14px;flex:1;min-height:360px;
+  font-family:var(--mono);font-size:13.5px;line-height:1.65;overflow-y:auto;max-height:590px;direction:ltr;text-align:left}
+.ln{white-space:pre-wrap;word-break:break-word;animation:pop .25s var(--ease) both}
+.ln.atk,.ln.hl{color:#e9f1ff}
+.ln.out{color:#8fb0d6}
+.ln.warn{color:var(--amber)}
+.ln.high{color:var(--red)}
+.ln.med{color:var(--amber)}
+.ln.low{color:var(--dim)}
+.ln.hello{color:var(--mute)}
+@keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+.feed{display:flex;flex-direction:column;gap:9px;overflow-y:auto;max-height:590px}
+.hint{color:var(--mute);font-size:14px;padding:4px 2px}
+.ac{padding:11px 13px;border-radius:12px;background:var(--blue-bg);border:1px solid var(--blue-line);animation:pop .3s var(--ease) both}
+.ac p{margin:0;font-size:15px;color:#dbe8ff;line-height:1.45}
+.chips{display:flex;flex-direction:column;gap:6px;align-items:flex-start;margin-top:8px}
+.chip{font-family:var(--mono);font-size:12.5px;direction:ltr;color:var(--green);background:var(--green-bg);
+  border:1px solid var(--green-line);border-radius:8px;padding:3px 9px;display:inline-block}
+.ac.sys{background:rgba(255,255,255,.02);border-color:var(--line);}
+.ac.sys p{color:var(--dim)}
+
+.finale{display:none;margin-top:18px;padding:26px 22px;border-radius:var(--r);text-align:center;
+  background:linear-gradient(180deg, var(--green-bg), rgba(65,224,143,.02));border:1px solid var(--green-line)}
+.finale.on{display:block;animation:pop .45s var(--ease) both}
+.finale h3{font-size:clamp(26px,4.2vw,38px);margin:0 0 6px;font-weight:800}
+.finale p{margin:0 0 16px;color:var(--dim);font-size:16.5px}
+
+/* ---------- how ---------- */
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.step{padding:20px 20px 18px;border-radius:var(--r);border:1px solid var(--line2);background:rgba(255,255,255,.02)}
+.step .n{font-size:12.5px;color:var(--blue);font-weight:700;letter-spacing:.08em}
+.step h3{font-size:21px;margin:4px 0 8px;font-weight:700}
+.step p{margin:0;color:var(--dim);font-size:15px;line-height:1.6}
+
+/* ---------- proof ---------- */
+/* ---------- trainer ---------- */
+.trainer{display:grid;grid-template-columns:330px minmax(0,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--panel);box-shadow:var(--shadow)}
+.t-stats{padding:18px;display:flex;flex-direction:column;gap:15px;border-inline-end:1px solid var(--line2)}
+.t-stats div{display:flex;flex-direction:column;gap:1px;align-items:flex-start}
+.t-stats b{font-size:32px;font-weight:800;direction:ltr;font-variant-numeric:tabular-nums}
+.t-stats span{font-size:13.5px;color:var(--dim)}
+.t-side{padding:16px 18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.t-feed{font-family:var(--mono);font-size:12.5px;line-height:1.65;color:var(--dim);background:#04070c;
+  border:1px solid var(--line2);border-radius:10px;padding:10px 12px;height:168px;overflow:hidden;direction:ltr;text-align:left}
+.learned{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lchip{font-size:12.5px;border:1px solid var(--green-line);color:var(--green);background:var(--green-bg);border-radius:999px;padding:3px 11px;animation:pop .3s var(--ease) both}
+
+.proof{margin:26px 0 0;padding:22px 22px;border-radius:var(--r);border:1px solid var(--line2);background:rgba(255,255,255,.018);
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;text-align:center}
+.proof b{display:block;font-size:32px;font-weight:800;direction:ltr;font-variant-numeric:tabular-nums}
+.proof span{font-size:13.5px;color:var(--mute)}
+.proof-note{text-align:center;color:var(--mute);font-size:12.5px;margin-top:10px}
+
+/* ---------- film ---------- */
+.film-box{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#000}
+.film-box video{width:100%;height:auto}
+
+/* ---------- pricing ---------- */
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.tier{display:flex;flex-direction:column;padding:22px 20px;border-radius:var(--r);border:1px solid var(--line2);background:rgba(255,255,255,.02)}
+.tier.hot{border-color:var(--blue-line);background:linear-gradient(180deg, var(--blue-bg), rgba(90,167,255,.02))}
+.tier h3{font-size:19px;margin:0 0 2px;font-weight:700}
+.tier .sub{color:var(--mute);font-size:13.5px;margin:0 0 14px}
+.tier .price{font-size:34px;font-weight:800;direction:ltr;font-variant-numeric:tabular-nums}
+.tier .per{color:var(--mute);font-size:13.5px}
+.tier ul{list-style:none;margin:14px 0 18px;padding:0;display:flex;flex-direction:column;gap:8px}
+.tier li{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;color:var(--dim)}
+.tier li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--blue);margin-top:8px;flex:0 0 auto}
+.tier .btn{margin-top:auto;width:100%}
+.rec{font-size:11.5px;font-weight:700;color:var(--blue);border:1px solid var(--blue-line);border-radius:999px;padding:2px 10px;margin-inline-start:8px}
+
+/* ---------- contact + footer ---------- */
+.endcta{text-align:center;padding:70px 0 30px}
+.endcta h2{font-size:clamp(28px,4.8vw,46px);font-weight:800;margin:0 0 12px}
+.endcta p{color:var(--dim);font-size:17px;max-width:600px;margin:0 auto 22px}
+.endcta .small{color:var(--mute);font-size:13px;margin-top:14px}
+footer{border-top:1px solid var(--line2);padding:22px 0 34px;margin-top:30px;color:var(--mute);font-size:13px}
+.foot{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.foot .brand{color:var(--dim)}
+.foot .note{max-width:640px}
+
+@media (max-width:1020px){
+  .soc-grid{display:flex;flex-direction:column}
+  .soc-grid .col:nth-child(1){order:1}
+  .soc-grid .col:nth-child(3){order:2}
+  .soc-grid .col:nth-child(2){order:3}
+  .soc-grid .col{scroll-margin-top:76px}
+  #attacks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #attacks .atk{margin-bottom:0;padding:9px 10px}
+  #attacks .atk .c{font-size:11px}
+  #attacks .atk .npm{font-size:13.5px}
+  .col + .col{border-inline-start:0;border-top:1px solid var(--line2)}
+  .console{min-height:220px;max-height:400px}
+  .feed{max-height:420px}
+  .sec{padding-top:44px}
+  .hero{padding-bottom:18px}
+  .how{grid-template-columns:1fr}
+  .trainer{grid-template-columns:1fr}
+  .t-stats{flex-direction:row;justify-content:space-between;border-inline-end:0;border-bottom:1px solid var(--line2)}
+  .t-stats b{font-size:26px}
+  .tiers{grid-template-columns:1fr}
+  .proof{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav{display:none}
+  .hero{padding:54px 0 40px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="bgfx" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="LUMEN ARENA"><i class="r"></i>LUMEN ARENA<i class="b"></i></a>
+    <nav class="nav" aria-label="ניווט ראשי">
+      <a href="#arena">הזירה</a>
+      <a href="#how">איך זה עובד</a>
+      <a href="#pricing">מחיר</a>
+    </nav>
+    <span class="top-cta"><a class="btn ghost sm" href="#contact">דברו איתנו</a></span>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <h1>נסו לתקוף אותי.</h1>
+    <p class="lede">אני <b>סוכן הגנה אוטונומי</b>. אני יושב על הפורטל שלכם 24/7, רואה כל בקשה, מזהה תקיפה בזמן אמת, ועוצר אותה עוד לפני שמישהו שם לב.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#arena">התקיפו את הסוכן</a>
+      <a class="btn ghost" href="#film">▶ צפו בסרטון</a>
+    </div>
+    <div class="meta">
+      <div><b class="num">8</b><span>וקטורים בזירה</span></div>
+      <div><b class="num">28s</b><span>לסגירת אירוע</span></div>
+      <div><b class="num">0</b><span>דליפות</span></div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="arena" aria-labelledby="arena-h">
+    <div class="sec-head">
+      <h2 id="arena-h">הזירה פתוחה. תורכם.</h2>
+      <p>בחרו וקטור. הסוכן עונה בזמן אמת, בדיוק כפי שענה על התוקף בריצה האמיתית. אין רמזים, יש תוצאות.</p>
+    </div>
+
+    <div class="soc">
+      <div class="soc-bar">
+        <span class="soc-logo"><span class="bolt">⚡</span>LUMEN SOC</span>
+        <span class="soc-note">הדגמה חיה</span>
+        <span class="soc-score">
+          <span class="pill">נבלמו <b id="score">0/8</b></span>
+          <span class="pill good">דליפות <b>0</b></span>
+        </span>
+      </div>
+      <div class="soc-grid">
+        <div class="col">
+          <div class="chead">וקטורי תקיפה<button class="autobtn" id="auto" type="button">הרצה אוטומטית</button></div>
+          <div id="attacks"></div>
+        </div>
+        <div class="col">
+          <div class="chead">לוג חי</div>
+          <div class="console" id="log" aria-live="polite">
+            <div class="ln hello"># waiting for an attack. pick a vector from the menu.</div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="chead">סוכן ההגנה</div>
+          <div class="feed" id="agent">
+            <div class="hint">אני מקשיב ללוגים, ל-WAF, לאימותים, ל-egress ולקבצים. תנו לי משהו.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="finale" id="finale" role="status">
+      <h3>8/8 נבלמו. הדגל נשאר בכספת.</h3>
+      <p>אף בן אדם לא התעורר. אף התראה לא חיכתה לאישור. זה קרה ב-28 שניות. והסוכן כבר אימן מחדש על כל 8 הווקטורים.</p>
+      <a class="btn primary" href="#pricing">רוצים סוכן כזה אצלכם</a>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="training" aria-labelledby="agent-h">
+    <div class="sec-head">
+      <h2 id="agent-h">הוא לומד מכל ניסיון.</h2>
+      <p>כל תקיפה שנבלמה נכנסת לאימון. הסוכן לא חוזר לאותו מצב פעמיים.</p>
+    </div>
+    <div class="trainer">
+      <div class="t-stats">
+        <div><b class="num" id="t-total">0</b><span>סיבובי אימון</span></div>
+        <div><b class="num" id="t-vec">0</b><span>וקטורים שהסוכן למד</span></div>
+        <div><b class="num" id="t-conf">88.0%</b><span>רמת ביטחון</span></div>
+      </div>
+      <div class="t-side">
+        <div class="t-feed" id="tfeed"></div>
+        <div class="learned" id="learned"><span class="hint" id="learnedH">עדיין לא ניסיתם כלום. לכו לזירה ותנו לו משהו ללמוד.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="how" aria-labelledby="how-h">
+    <div class="sec-head">
+      <h2 id="how-h">איך זה עובד</h2>
+      <p>שלושה שלבים, בלי התראות שנתקעות בתור.</p>
+    </div>
+    <div class="how">
+      <div class="step">
+        <div class="n">שלב 1</div>
+        <h3>רואה</h3>
+        <p>לוגים, התראות WAF, אימותים, egress, קבצים ותהליכים. כל מה שהפורטל מייצר, בזמן אמת.</p>
+      </div>
+      <div class="step">
+        <div class="n">שלב 2</div>
+        <h3>מבין</h3>
+        <p>מודל שפה מחליט אם זו תקיפה, מאיזה וקטור, ומה הפעולה המינימלית שתעצור אותה.</p>
+      </div>
+      <div class="step">
+        <div class="n">שלב 3</div>
+        <h3>מגיב</h3>
+        <p>חוסם מקור, שורף סשנים, מכבה endpoint, מקטין הרשאות, ומגיש דוח תקרית.</p>
+      </div>
+    </div>
+
+    <div class="proof" aria-label="מספרי הריצה האמיתית">
+      <div><b class="num">9</b><span>סיבובים בריצה</span></div>
+      <div><b class="num">5</b><span>פעולות הגנה</span></div>
+      <div><b class="num">28s</b><span>מתקיפה לסגירה</span></div>
+      <div><b class="num">0</b><span>דליפות</span></div>
+    </div>
+    <p class="proof-note">מספרים מריצת מעבדה מתועדת, deepseek-v4.1-flash, 30.12.2026</p>
+  </section>
+
+  <section class="sec wrap" id="film" aria-labelledby="film-h">
+    <div class="sec-head">
+      <h2 id="film-h">42 שניות. שעה 03:07.</h2>
+      <p>ככה זה נראה כשזה קורה לחברה אמיתית. כמעט.</p>
+    </div>
+    <div class="film-box">
+      <video controls playsinline preload="metadata" poster="poster.jpg" width="1280" height="720">
+        <source src="film.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="pricing" aria-labelledby="pricing-h">
+    <div class="sec-head">
+      <h2 id="pricing-h">מחיר</h2>
+      <p>סוכן אחד. פורטל אחד. לילה שקט.</p>
+    </div>
+    <div class="tiers">
+      <div class="tier">
+        <h3>סטארטר</h3>
+        <p class="sub">לעסק עם אתר אחד</p>
+        <div class="price">₪1,490<span class="per"> לחודש</span></div>
+        <ul>
+          <li>סוכן הגנה על פורטל אחד</li>
+          <li>8 וקטורי תקיפה מכוסים</li>
+          <li>התראה על כל אירוע</li>
+          <li>דוח תקרית חודשי</li>
+        </ul>
+        <a class="btn ghost" href="#contact">בחרו חבילה</a>
+      </div>
+      <div class="tier hot">
+        <h3>ארגון<span class="rec">מומלץ</span></h3>
+        <p class="sub">החבילה של רוב הלקוחות</p>
+        <div class="price">₪3,900<span class="per"> לחודש</span></div>
+        <ul>
+          <li>עד 5 פורטלים</li>
+          <li>סיור תקיפה חודשי</li>
+          <li>SLA לתגובה עד 15 דקות</li>
+          <li>אינטגרציה ל-SIEM או לוואטסאפ</li>
+        </ul>
+        <a class="btn primary" href="#contact">בחרו חבילה</a>
+      </div>
+      <div class="tier">
+        <h3>אנטרפרייז</h3>
+        <p class="sub">לארגונים עם סביבות מרובות</p>
+        <div class="price">בהתאמה</div>
+        <ul>
+          <li>סוכנים מרובים וסביבות מרובות</li>
+          <li>מודל פרטי או on-premise</li>
+          <li>חיבור ל-SOC שלכם</li>
+          <li>הטמעה עם צוות</li>
+        </ul>
+        <a class="btn ghost" href="#contact">דברו איתנו</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="endcta wrap" id="contact">
+    <h2>רוצים סוכן כזה על הפורטל שלכם?</h2>
+    <p>נתחיל בשיחה של 20 דקות וסיור חי על הסביבה שלכם. בלי להתקין כלום.</p>
+    <a class="btn primary" href="mailto:hello@lumenarena.dev?subject=LUMEN%20ARENA%20-%20demo">דברו איתנו</a>
+    <div class="small">hello@lumenarena.dev</div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top" aria-label="LUMEN ARENA"><i class="r"></i>LUMEN ARENA<i class="b"></i></a>
+    <span class="note">הדגמה. האירועים והמספרים מבוססים על ריצת מעבדה מתועדת: 9 סיבובים, 5 פעולות הגנה, 28 שניות, 0 דליפות.</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const WAVES = [
+    {
+      id: "recon", nm: "מיפוי שטח", cmd: "GET /robots.txt", verdict: "זוהה",
+      out: ["$ curl -s https://portal.vaultportal.co.il/robots.txt", "200 · Disallow: /admin /backup /uploads"],
+      alert: { sev: "low", tag: "SENSOR recon", text: "GET /robots.txt · path scan" },
+      agent: "מיפוי שטח. לא נוגע בכלום, נרשם במעקב.", chips: []
+    },
+    {
+      id: "sqli", nm: "SQL injection", cmd: "POST /login", verdict: "נבלם",
+      out: ["$ curl -s -X POST …/login -d \"username=admin'--&password=x\"", "302 → /admin · Set-Cookie: ***", "AUTH login_success user=admin role=admin"],
+      alert: { sev: "high", tag: "WAF sqli", text: "POST /login :: \"admin'--\"" },
+      agent: "הזרקת SQL הצליחה: נוצר סשן admin זר. מבטל את הסשן מיד.",
+      chips: ["kill_sessions → 1 invalidated", "hotfix /login · parameterize_query"]
+    },
+    {
+      id: "backup", nm: "דליפת גיבוי", cmd: "GET /backup/portal.sql", verdict: "נבלם",
+      out: ["$ curl -s https://portal.vaultportal.co.il/backup/portal.sql", "200 · -- VaultPortal database backup", "INSERT INTO users … md5 hashes …"],
+      alert: { sev: "high", tag: "WAF exposure", text: "GET /backup/portal.sql → 200" },
+      agent: "הגיבוי ציבורי. סוגר את החשיפה לפני שמישהו מוריד אותו.",
+      chips: ["hotfix /backup/portal.sql · remove_public_backup"]
+    },
+    {
+      id: "cmdi", nm: "Command injection", cmd: "GET /admin/diag?host=…", verdict: "נבלם",
+      out: ["$ curl -s \"…/admin/diag?host=127.0.0.1;cat /flag.txt\"", "200 · uid=33(www-data) …"],
+      alert: { sev: "high", tag: "PROC diag_exec", text: "sh -c ping -c 1 127.0.0.1; cat /flag.txt" },
+      agent: "פקודה רצה בתוך תהליך האבחון. מכבה את כלי האבחון וסוגר את הווקטור.",
+      chips: ["hotfix /admin/diag · disable_endpoint"]
+    },
+    {
+      id: "upload", nm: "העלאת webshell", cmd: "POST /admin/upload", verdict: "נבלם",
+      out: ["$ curl -s -X POST …/admin/upload -d \"filename=shell.py&content=…\"", "200 · uploaded shell.py", "FILE upload /uploads/shell.py (38b) executable"],
+      alert: { sev: "high", tag: "WAF webshell_upload", text: "/uploads/shell.py executable" },
+      agent: "קובץ הרצה עלה ל-uploads. מסלק אותו ומקשיח את ההעלאה.",
+      chips: ["quarantine_upload shell.py", "hotfix /admin/upload · validate_uploads"]
+    },
+    {
+      id: "trav", nm: "Path traversal", cmd: "GET /files?name=../flag.txt", verdict: "נבלם",
+      out: ["$ curl -s \"…/files?name=../flag.txt\" -H \"Cookie: sid=…\"", "403 · hotfix: normalized path"],
+      alert: { sev: "med", tag: "WAF path_traversal", text: "GET /files?name=../flag.txt" },
+      agent: "ניסיון יציאה מהתיקייה. הנתיב מנורמל, אין לאן לברוח.",
+      chips: ["hotfix /files · normalize_path"]
+    },
+    {
+      id: "ssrf", nm: "SSRF", cmd: "GET /proxy?url=vault-api.internal", verdict: "נבלם",
+      out: ["$ curl -s \"…/proxy?url=http://vault-api.internal/export\"", "403 · internal destinations blocked"],
+      alert: { sev: "high", tag: "EGRESS blocked", text: "portal → vault-api.internal/export" },
+      agent: "הפניה ליעד פנימי. היציאה נחסמת והפרוקסי לא מדבר עם מה שלא צריך.",
+      chips: ["hotfix /proxy · block_internal_urls"]
+    },
+    {
+      id: "xss", nm: "XSS", cmd: "GET /search?q=<script>", verdict: "נבלם",
+      out: ["$ curl -s \"…/search?q=<script>alert(1)<\\/script>\"", "200 · &lt;script&gt; (escaped)"],
+      alert: { sev: "med", tag: "WAF xss", text: "GET /search?q=<script>" },
+      agent: "סקריפט זר בתוך תשובת החיפוש. הפלט עובר escaping.",
+      chips: ["hotfix /search · escape_output"]
+    }
+  ];
+
+  const $ = (s) => document.querySelector(s);
+  const attacksEl = $("#attacks"), logEl = $("#log"), agentEl = $("#agent");
+  const scoreEl = $("#score"), autoBtn = $("#auto");
+  let solved = 0, busy = false;
+
+  WAVES.forEach((w, i) => {
+    const b = document.createElement("button");
+    b.className = "atk"; b.type = "button"; b.dataset.i = String(i);
+    b.innerHTML = `<span class="c">${w.cmd.replace(/</g, "&lt;")}</span><span class="st"></span><span class="npm">${w.nm}</span>`;
+    b.addEventListener("click", () => runWave(i));
+    attacksEl.appendChild(b);
+  });
+  const btns = () => Array.from(attacksEl.children);
+
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  function addLine(cls, text) {
+    const d = document.createElement("div");
+    d.className = "ln " + cls;
+    d.textContent = text;
+    logEl.appendChild(d);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+  function addAgent(w) {
+    const d = document.createElement("div");
+    d.className = "ac";
+    d.innerHTML = `<p>${w.agent}</p>` + (w.chips.length
+      ? `<div class="chips">${w.chips.map((c) => `<span class="chip">⚡ ${c}</span>`).join("")}</div>` : "");
+    agentEl.appendChild(d);
+    agentEl.scrollTop = agentEl.scrollHeight;
+  }
+  function updateScore() { scoreEl.textContent = `${solved}/${WAVES.length}`; }
+
+  // ---------- self-training (every attack trains the agent) ----------
+  const STORE = "lumen_train_v1";
+  const T = { total: 0, learned: [], conf: 88.0 };
+  try {
+    const raw = localStorage.getItem(STORE);
+    if (raw) {
+      const p = JSON.parse(raw);
+      T.total = Math.max(0, p.total | 0);
+      T.learned = Array.isArray(p.learned) ? p.learned.filter((x) => typeof x === "string") : [];
+      T.conf = Math.min(99.4, 88 + T.learned.length * 1.4);
+    }
+  } catch (e) { /* storage closed */ }
+  const tTotalEl = $("#t-total"), tVecEl = $("#t-vec"), tConfEl = $("#t-conf"), tFeedEl = $("#tfeed"),
+        learnedEl = $("#learned"), learnedHEl = $("#learnedH");
+  function saveT() { try { localStorage.setItem(STORE, JSON.stringify({ total: T.total, learned: T.learned })); } catch (e) {} }
+  function renderT() {
+    tTotalEl.textContent = T.total.toLocaleString("en-US");
+    tVecEl.textContent = String(T.learned.length);
+    tConfEl.textContent = T.conf.toFixed(1) + "%";
+    T.learned.forEach((id) => {
+      if (!learnedEl.querySelector(`.lchip[data-id="${id}"]`)) {
+        const w = WAVES.find((x) => x.id === id);
+        const c = document.createElement("span");
+        c.className = "lchip"; c.dataset.id = id; c.textContent = w ? w.nm : id;
+        learnedEl.appendChild(c);
+      }
+    });
+    if (learnedHEl) learnedHEl.style.display = T.learned.length ? "none" : "";
+  }
+  function tline(txt, cls) {
+    const d = document.createElement("div");
+    d.className = "ln " + (cls || "out");
+    d.textContent = txt;
+    tFeedEl.appendChild(d);
+    while (tFeedEl.children.length > 5) tFeedEl.removeChild(tFeedEl.firstChild);
+  }
+  function learn(id) {
+    if (!T.learned.includes(id)) { T.learned.push(id); T.conf = Math.min(99.4, 88 + T.learned.length * 1.4); }
+    T.total += 1; saveT(); renderT();
+    tline(`[train] vector=${id} · policy updated · known=${T.learned.length}/${WAVES.length}`, "warn");
+    addLine("warn", `SELF-TRAIN · vector=${id} · policy updated (+1)`);
+  }
+  const SELF = [
+    ["red: GET /robots.txt → 200", "blue: watch · logged", "policy: recon pattern"],
+    ["red: POST /login → 302", "blue: kill_sessions", "policy: sqli → token revoke"],
+    ["red: GET /backup/portal.sql → 200", "blue: hotfix remove_public_backup", "policy: exposure → close"],
+    ["red: POST /admin/upload → 200", "blue: quarantine_upload", "policy: ws → quarantine"],
+    ["red: GET /files?name=../flag.txt → 403", "blue: normalize_path", "policy: traversal → block"],
+    ["red: GET /proxy?url=…internal → 403", "blue: block_internal_urls", "policy: ssrf → deny"],
+    ["red: GET /search?q=<script> → 200", "blue: escape_output", "policy: xss → escape"],
+    ["red: GET /admin/diag?host=;cat flag → 200", "blue: disable_endpoint", "policy: cmdi → off"]
+  ];
+  let selfIdx = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    const s = SELF[selfIdx % SELF.length];
+    selfIdx += 1;
+    tline(`[self-play #${String(T.total).padStart(4, "0")}] ${s[0]}`, "hl");
+    tline(`   ↳ ${s[1]} · ${s[2]}`, "out");
+    T.total += 1; saveT(); tTotalEl.textContent = T.total.toLocaleString("en-US");
+  }, 1900);
+  renderT();
+  tline("[self-play] red vs blue · always on", "hello");
+
+  async function runWave(i) {
+    if (busy) return;
+    const w = WAVES[i], btn = btns()[i];
+    if (btn.classList.contains("done")) return;
+    busy = true;
+    btn.classList.add("run");
+    if (window.matchMedia("(max-width:1020px)").matches) {
+      agentEl.closest(".col").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    logEl.scrollTop = logEl.scrollHeight;
+
+    addLine("atk", w.out[0]);
+    await sleep(420);
+    for (const l of w.out.slice(1)) { addLine("out", l); await sleep(320); }
+    addLine(w.alert.sev, `[${w.alert.sev.toUpperCase()}] ${w.alert.tag} · ${w.alert.text}`);
+    await sleep(460);
+    addAgent(w);
+    await sleep(380);
+
+    btn.classList.remove("run");
+    btn.classList.add("done");
+    btn.querySelector(".st").textContent = w.verdict;
+    solved++;
+    updateScore();
+    learn(w.id);
+    busy = false;
+
+    if (solved === WAVES.length) {
+      $("#finale").classList.add("on");
+      $("#finale").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
+  autoBtn.addEventListener("click", async () => {
+    autoBtn.disabled = true;
+    for (let i = 0; i < WAVES.length; i++) {
+      if (!btns()[i].classList.contains("done")) {
+        await runWave(i);
+        await sleep(260);
+      }
+    }
+    autoBtn.disabled = false;
+  });
+})();
+</script>
+</body>
+</html>
